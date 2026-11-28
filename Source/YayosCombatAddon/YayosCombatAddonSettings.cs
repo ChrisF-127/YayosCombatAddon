@@ -86,7 +86,7 @@ namespace YayosCombatAddon
 			// setup weapon settings
 			foreach (var thingDef in DefDatabase<ThingDef>.AllDefs)
 			{
-				if (thingDef?.IsRangedWeapon != true)
+				if (thingDef?.IsRangedWeapon != true || thingDef.GetCompProperties<CompProperties_ApparelReloadable>() == null)
 					continue;
 				WeaponSettings.Add(new WeaponSetting(thingDef));
 			}
@@ -411,10 +411,12 @@ namespace YayosCombatAddon
 
 			var valueBufferKey = weaponSetting.Name + "_MaxCharges";
 
-			var isModified = !maxCharges.Equals(defaultMaxCharges) || !ammoDefWrapper.Value.Equals(defaultAmmoDef);
+			var isModified = !maxCharges.Equals(defaultMaxCharges) || ammoDefWrapper.Value != defaultAmmoDef;
 			var iconSize = ControlsBuilder.SettingsRowHeight - 2f;
 			var controlWidth = (viewWidth - iconSize - 4) / 4 - 16;
 			var offsetX = 0f;
+
+			var ammoDisabledDef = YCA_DefOf.yy_ammo_disabled;
 
 			// Icon
 			Widgets.DefIcon(new Rect(offsetX, offsetY, iconSize, iconSize), weaponSetting.WeaponDef);
@@ -438,6 +440,12 @@ namespace YayosCombatAddon
 						payload = ammoDef,
 					};
 				}
+
+				yield return new Widgets.DropdownMenuElement<ThingDef>
+				{
+					option = new FloatMenuOption(ammoDisabledDef.LabelCap, () => vWrapper.Value = ammoDisabledDef),
+					payload = ammoDisabledDef,
+				};
 			}
 			// AmmoDef Dropdown
 			var rect = new Rect(offsetX, offsetY + 2, controlWidth - 8, ControlsBuilder.SettingsRowHeight - 4);
@@ -452,11 +460,14 @@ namespace YayosCombatAddon
 			offsetX += controlWidth;
 
 			// Max Charges
-			var numericRect = new Rect(offsetX, offsetY + 6, controlWidth - 8, ControlsBuilder.SettingsRowHeight - 12);
-			var valueBuffer = ControlsBuilder.GetValueBuffer(valueBufferKey, maxCharges); // required for typing decimal points etc.
-			Widgets.TextFieldNumeric(numericRect, ref maxCharges, ref valueBuffer.Buffer, 1f, 1e+9f);
-			// Tooltip
-			ControlsBuilder.DrawTooltip(numericRect, "SY_YCA.WeaponMaxCharges_desc".Translate());
+			if (ammoDefWrapper.Value != ammoDisabledDef)
+			{
+				var numericRect = new Rect(offsetX, offsetY + 6, controlWidth - 8, ControlsBuilder.SettingsRowHeight - 12);
+				var valueBuffer = ControlsBuilder.GetValueBuffer(valueBufferKey, maxCharges); // required for typing decimal points etc.
+				Widgets.TextFieldNumeric(numericRect, ref maxCharges, ref valueBuffer.Buffer, 1f, 1e+9f);
+				// Tooltip
+				ControlsBuilder.DrawTooltip(numericRect, "SY_YCA.WeaponMaxCharges_desc".Translate());
+			}
 			offsetX += controlWidth;
 
 			// Reset button

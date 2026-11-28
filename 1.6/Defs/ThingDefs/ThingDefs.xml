@@ -88,4 +88,19 @@
 		</statBases>
 	</ThingDef>
 	
+	<!-- Dummy Def -->
+	<ThingDef ParentName="ResourceBase">
+		<defName>yy_ammo_disabled</defName>
+		<label>ammo disabled</label>
+		<description>Dummy def used when disabling ammo.</description>
+		<graphicData>
+			<texPath>YCA_PrimitiveAmmoHeavy</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<stackLimit>1</stackLimit>
+		<statBases>
+			<Mass>1000</Mass>
+		</statBases>
+	</ThingDef>
+	
 </Defs>

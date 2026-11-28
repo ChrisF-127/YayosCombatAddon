@@ -31,6 +31,8 @@ namespace YayosCombatAddon
 		public static ThingDef yy_ammo_spacer_emp;
 		public static ThingDef yy_ammo_spacer_fire;
 
+		public static ThingDef yy_ammo_disabled;
+
 		// RecipeDefs
 		public static RecipeDef Make_yy_ammo_primitive_light;
 		public static RecipeDef Make_yy_ammo_primitive_light10;

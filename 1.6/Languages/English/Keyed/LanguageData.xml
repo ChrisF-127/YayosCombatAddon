@@ -54,6 +54,7 @@ Search for ammo nearby and put it into the inventory</SY_YCA.RestockAmmoFromSurr
   <SY_YCA.AmmoParameterLess_desc>Ammo type is applied to weapons with lower damage than this value</SY_YCA.AmmoParameterLess_desc>
   <SY_YCA.AmmoRecipeAmount_desc>Items produced when crafting this ammo type</SY_YCA.AmmoRecipeAmount_desc>
   
+  <SY_YCA.WeaponsRequireRestart>En-/disabling ammo requires game restart!</SY_YCA.WeaponsRequireRestart>
   <SY_YCA.WeaponAmmoDef_desc>Ammo type to be used for this weapon</SY_YCA.WeaponAmmoDef_desc>
   <SY_YCA.WeaponMaxCharges_desc>"Magazine"-size of this weapon</SY_YCA.WeaponMaxCharges_desc>
   

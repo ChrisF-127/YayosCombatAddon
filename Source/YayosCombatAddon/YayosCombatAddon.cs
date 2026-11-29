@@ -51,6 +51,11 @@ namespace YayosCombatAddon
 						ammoDef.tradeability = Tradeability.None;
 						ammoDef.tradeTags = null;
 
+						// remove ammo from storage settings
+						StorageSettings.EverStorableFixedSettings()?.filter?.SetAllow(ammoDef, false);
+						foreach (var def in DefDatabase<ThingDef>.AllDefs)
+							def.building?.fixedStorageSettings?.filter?.SetAllow(ammoDef, false);
+
 						// remove recipe users from recipes
 						ammoSetting.RecipeDef.recipeUsers?.Clear();
 						ammoSetting.RecipeDef10.recipeUsers?.Clear();

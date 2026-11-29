@@ -214,7 +214,7 @@ namespace YayosCombatAddon
 						offsetY += ControlsBuilder.SettingsRowHeight * 0.8f;
 						ControlsBuilder.CreateText(0f, ref offsetY, width, "SY_YCA.AmmoRequireRestart".Translate(), Color.red, TextAnchor.MiddleCenter, GameFont.Medium);
 
-						ControlsBuilder.Begin(new Rect(inRect.x, inRect.y + ControlsBuilder.SettingsRowHeight * 0.75f, inRect.width, inRect.height));
+						ControlsBuilder.Begin(new Rect(inRect.x, inRect.y + ControlsBuilder.SettingsRowHeight * 0.67f, inRect.width, inRect.height));
 						try
 						{
 							offsetY = 0f;
@@ -233,7 +233,10 @@ namespace YayosCombatAddon
 						break;
 
 					case SettingsSubMenuEnum.Weapons:
-						ControlsBuilder.Begin(inRect);
+						offsetY += ControlsBuilder.SettingsRowHeight * 0.8f;
+						ControlsBuilder.CreateText(0f, ref offsetY, width, "SY_YCA.WeaponsRequireRestart".Translate(), Color.red, TextAnchor.MiddleCenter, GameFont.Medium);
+
+						ControlsBuilder.Begin(new Rect(inRect.x, inRect.y + ControlsBuilder.SettingsRowHeight * 0.67f, inRect.width, inRect.height));
 						try
 						{
 							offsetY = 0f;

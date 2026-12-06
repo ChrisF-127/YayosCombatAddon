@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/RecipeDef[defName="Make_yy_ammo_primitive" or defName="Make_yy_ammo_primitive10" or defName="Make_yy_ammo_primitive_fire" or defName="Make_yy_ammo_primitive_fire10" or defName="Make_yy_ammo_primitive_emp" or defName="Make_yy_ammo_primitive_emp10"]/recipeUsers</xpath>
+		<value>
+			<li>ElectricSmithy</li>
+			<li>FueledSmithy</li>
+		</value>
+	</Operation>
+	
+	<Operation Class="PatchOperationAttributeAdd">
+		<xpath>/Defs/RecipeDef[defName="Make_yy_ammo_primitive"]</xpath>
+		<attribute>Name</attribute>
+		<value>Make_yy_ammo_primitive_base</value>
+	</Operation>
+	<Operation Class="PatchOperationAttributeAdd">
+		<xpath>/Defs/RecipeDef[defName="Make_yy_ammo_primitive10"]</xpath>
+		<attribute>Name</attribute>
+		<value>Make_yy_ammo_primitive10_base</value>
+	</Operation>
+	
+	<Operation Class="PatchOperationAttributeAdd">
+		<xpath>/Defs/RecipeDef[defName="Make_yy_ammo_industrial"]</xpath>
+		<attribute>Name</attribute>
+		<value>Make_yy_ammo_industrial_base</value>
+	</Operation>
+	<Operation Class="PatchOperationAttributeAdd">
+		<xpath>/Defs/RecipeDef[defName="Make_yy_ammo_industrial10"]</xpath>
+		<attribute>Name</attribute>
+		<value>Make_yy_ammo_industrial10_base</value>
+	</Operation>
+	
+	<Operation Class="PatchOperationAttributeAdd">
+		<xpath>/Defs/RecipeDef[defName="Make_yy_ammo_spacer"]</xpath>
+		<attribute>Name</attribute>
+		<value>Make_yy_ammo_spacer_base</value>
+	</Operation>
+	<Operation Class="PatchOperationAttributeAdd">
+		<xpath>/Defs/RecipeDef[defName="Make_yy_ammo_spacer10"]</xpath>
+		<attribute>Name</attribute>
+		<value>Make_yy_ammo_spacer10_base</value>
+	</Operation>
+	
+</Patch>
